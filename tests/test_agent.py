@@ -1,5 +1,14 @@
 """Conversation tests for the offline agent and the Claude tool loop (with a fake client)."""
 
+from credsbanking.agent.nlu import (
+    TRADES,
+    TRADE_SECTOR,
+    VISHWAKARMA_TRADES,
+    extract_facts,
+    find_trade,
+    parse_amount,
+)
+
 from types import SimpleNamespace
 
 import pytest
@@ -26,6 +35,31 @@ def test_facts_from_hinglish():
     f = extract_facts("mera naam Sunita hai, silai ka kaam 4 saal se, 3 lakh chahiye")
     assert f["trade"] == "tailor" and f["loan_amount"] == 300000 and f["is_new_unit"] is False
     assert f["owner_name"] == "Sunita"
+
+@pytest.mark.parametrize("text,expected", [
+    ("I am a boat maker", "boat_maker"),
+    ("मैं नाव बनाता हूँ", "boat_maker"),
+    ("I work as an armourer", "armourer"),
+    ("मैं हथियार बनाता हूँ", "armourer"),
+    ("I am a hammer and toolkit maker", "hammer_toolkit_maker"),
+    ("मैं हथौड़ा और औज़ार बनाता हूँ", "hammer_toolkit_maker"),
+    ("I am a locksmith", "locksmith"),
+    ("main tala-chabi banata hoon", "locksmith"),
+    ("मैं ताला-चाबी बनाता हूँ", "locksmith"),
+    ("I am a sculptor", "sculptor"),
+    ("मैं मूर्तिकार हूँ", "sculptor"),
+    ("I work as a stone breaker", "stone_breaker"),
+    ("मैं पत्थर तोड़ने का काम करता हूँ", "stone_breaker"),
+])
+def test_vishwakarma_missing_trades(text, expected):
+    assert find_trade(text) == expected
+
+
+def test_all_vishwakarma_trades_in_trades_and_sector():
+    for trade in VISHWAKARMA_TRADES:
+        assert trade in TRADES and len(TRADES[trade]) > 0
+        assert trade in TRADE_SECTOR
+
 
 
 def run(agent, messages):

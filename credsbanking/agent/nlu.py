@@ -65,6 +65,13 @@ TRADES = {
     "food_stall": ["food", "dhaba", "catering", "tiffin", "stall", "chai", "ढाबा", "खाना", "चाय"],
     "beauty_parlour": ["beauty", "parlour", "parlor", "ब्यूटी", "पार्लर"],
     "repair_shop": ["repair", "mobile", "electronics", "मरम्मत", "रिपेयर", "मोबाइल"],
+    "boat_maker": ["boat maker", "boat", "naav", "nao", "नाव", "नौका"],
+    "armourer": ["armourer", "armorer", "weapon", "hathiyar", "हथियार", "अस्त्र"],
+    "hammer_toolkit_maker": ["hammer", "toolkit", "tool kit", "auzar", "hathoda", "हथौड़ा", "औज़ार", "औजार"],
+    "locksmith": ["locksmith", "lock", "key", "tala-chabi", "tala chabi", "tala", "chabi", "ताला-चाबी", "ताला", "चाबी"],
+    "sculptor": ["sculptor", "sculpture", "statue", "idol", "moortikar", "murtikar", "murti", "मूर्तिकार", "मूर्ति"],
+    "stone_breaker": ["stone breaker", "stone", "patthar", "pathar", "पत्थर", "पत्थर तोड़ने"],
+
 }
 # A locale word matches at the start of a word (suffixes are fine: दर्जीचे, দর্জির), never inside one:
 # हार (garland) must not match inside महाराष्ट्रात.
@@ -79,6 +86,9 @@ TRADE_SECTOR = {
     "garland_maker": "manufacturing", "barber": "services", "washerman": "services", "mason": "services",
     "beauty_parlour": "services", "repair_shop": "services", "food_stall": "services",
     "kirana": "trading", "dairy": "allied_agriculture",
+    "boat_maker": "manufacturing", "armourer": "manufacturing", "hammer_toolkit_maker": "manufacturing",
+    "locksmith": "manufacturing", "sculptor": "manufacturing", "stone_breaker": "manufacturing",
+
 }
 VISHWAKARMA_TRADES = {"tailor", "carpenter", "boat_maker", "armourer", "blacksmith", "hammer_toolkit_maker",
                       "locksmith", "goldsmith", "potter", "sculptor", "stone_breaker", "cobbler", "mason",
